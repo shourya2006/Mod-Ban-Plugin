@@ -1,0 +1,29 @@
+# Translation keys of the default mods, read from their files on Modrinth. /modban update refreshes them.
+freecam:
+  name: Freecam
+  keys:
+  - key.freecam.toggle
+easy-freecam:
+  name: Freecam
+  keys:
+  - screen.easy-freecam.config
+tweakeroo:
+  name: Tweakeroo
+  keys:
+  - tweakeroo.message.value.off
+aether-freecam:
+  name: Freecam+
+  keys:
+  - key.freecam.toggle
+xaeros-minimap:
+  name: Xaero's Minimap
+  keys:
+  - gui.xaero_up
+xaeros-world-map:
+  name: Xaero's World Map
+  keys:
+  - gui.xaero_wm_up
+journeymap:
+  name: JourneyMap
+  keys:
+  - key.journeymap.day

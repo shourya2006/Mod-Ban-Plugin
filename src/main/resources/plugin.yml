@@ -1,7 +1,23 @@
-name: ServerSideAntiCheat
-version: 1.0.0
-main: com.serverside.anticheat.ServerSideAntiCheat
-api-version: 1.13
-depend: [ProtocolLib]
-description: A purely server-sided anti-cheat relying on channel and translation probing.
+name: Mod-BAN
+version: '${version}'
+main: com.serverside.anticheat.ModBan
+api-version: '1.21'
 author: ArcLgenD
+description: Detects and blocks client mods such as freecam and minimaps, without players installing anything.
+website: https://modrinth.com/plugin/mod-ban
+depend: [packetevents]
+commands:
+  modban:
+    description: Manage banned mods and check players
+    usage: /modban help
+    permission: modban.admin
+permissions:
+  modban.admin:
+    description: Use /modban.
+    default: op
+  modban.alerts:
+    description: See a message when a banned mod is found.
+    default: op
+  modban.bypass:
+    description: Never checked or kicked. Nobody has this by default, not even operators.
+    default: false

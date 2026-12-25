@@ -1,38 +1,46 @@
-# ServerSideAntiCheat Configuration
+# Mod-BAN configuration. Run /modban reload after editing.
 
-# Message sent to kicked players
-kick-message: "&c[AntiCheat] &fUnapproved client modification detected: &e%reason%"
+# What happens when a banned mod is found:
+#   kick  - kick the player, and tell staff
+#   alert - only tell staff (players with modban.alerts). Good for trying the plugin out.
+action: kick
 
-# 1. Banned Brands (Catches entire loaders or hacked clients)
-# Usually sent in the MC|Brand or minecraft:brand payload
+# %reason% is replaced with what was found
+kick-message: "&cPlease remove this mod to play here: &e%reason%"
+
+# Banned mods, by their Modrinth ID: the last part of the mod's page address.
+# https://modrinth.com/mod/freecam -> freecam
+# You can also use /modban add <id> and /modban remove <id>.
+banned-mod-ids:
+  - "freecam"
+  - "easy-freecam"
+  - "aether-freecam"
+  - "tweakeroo"
+  - "xaeros-minimap"
+  - "xaeros-world-map"
+  - "journeymap"
+
+# Mods that aren't on Modrinth: a name, and one of the mod's translation keys (up to 45 characters)
+other-mods:
+  "Meteor Client": "key.meteor-client.open-gui"
+
+# Clients that say who they are. A match anywhere in the name counts, ignoring upper and lower case.
+# Careful: "forge" would also block NeoForge, and "fabric" everyone using Fabric.
 banned-brands:
   - "meteor"
   - "wurst"
-  - "forge"
   - "aristois"
   - "liquidbounce"
-  - "future"
   - "vape"
 
-# 2. Banned Channels (Catches mods that broadcast custom channels)
+# Network channels some mods register
 banned-channels:
   - "litematica:main"
   - "journeymap:common"
   - "wurst:wurst"
 
-# 3. Banned Mod IDs (Auto-Fetcher)
-# The plugin will fetch the latest Modrinth version, extract a translation key, 
-# and stealthily probe connecting clients. Memory footprint is near zero.
-banned-mod-ids:
-  - "tweakeroo"
-  - "xaeros-minimap"
-  - "xaeros-world-map"
-  - "freecam"
-  - "wi-freecam"
-  - "camera-enhancements"
-  - "freecam_yannis_"
-  - "easy-freecam"
-  - "journeymap"
-  - "legacyfreecam"
-  - "aether-freecam"
-  - "xaeros-minimap-fair"
+check:
+  # Seconds after joining before the check runs
+  delay-seconds: 2
+  # Tell staff when a player's game never answers the check. Nobody is ever kicked for this.
+  alert-no-answer: false
